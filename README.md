@@ -13,3 +13,7 @@ This agent monitors KubeVirt enhancements across release phases, alerting on ris
 - **Stabilization**: Lingering open PRs.
 
 Extend tools in `tools.py` as needed.
+
+podman build -t vephelper1:latest -f Containerfile .
+podman run --rm --env-file=.env vephelper1:latest --phase development
+
