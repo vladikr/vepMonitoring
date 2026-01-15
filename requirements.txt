@@ -1,5 +1,6 @@
 langchain
 langchain-community
+langchain-google-genai
 langchain-openai
 langchain-groq
 pygithub
@@ -7,3 +8,4 @@ python-dotenv
 openai
 langgraph
 requests
+
