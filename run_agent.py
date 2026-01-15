@@ -1,12 +1,25 @@
-g = Github(os.getenv("GITHUB_TOKEN"))
-main_repo = g.get_repo("kubevirt/kubevirt")
-enh_repo = g.get_repo("kubevirt/enhancements")
+import argparse
+import sys
+from agent import app
 
-tools = [check_design_phase_stale_prs, check_development_phase_risks, get_release_tracker_status, send_alert_email]
-# Initialize agent as before
+def main():
+    parser = argparse.ArgumentParser(description="KubeVirt VEP Monitoring Agent")
+    parser.add_argument(
+        "--phase", 
+        required=True, 
+        choices=["design", "development", "stabilization"], 
+        help="Current release cycle phase"
+    )
+    args = parser.parse_args()
+
+    print(f"Starting KubeVirt Monitor for Phase: {args.phase}")
+    
+    # Invoke the Graph
+    final_state = app.invoke({"phase": args.phase})
+    
+    print("\n--- Execution Complete ---")
+    print(f"Analysis: {final_state.get('analysis')}")
+    print(f"Email Sent: {final_state.get('email_sent')}")
 
 if __name__ == "__main__":
-    phase = "design"  # Or argparse for input
-    input_query = f"Assess {phase} phase risks in KubeVirt VEPs and send alerts if risks found."
-    result = agent_executor.invoke({"input": input_query})
-    print(result['output'])
+    main()

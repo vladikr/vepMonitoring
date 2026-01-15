@@ -12,4 +12,4 @@ FROM python:3.12-slim
 WORKDIR /app
 COPY --from=builder /usr/local /usr/local
 COPY . .
-ENTRYPOINT ["python", "agent.py"]
+ENTRYPOINT ["python", "run_agent.py"]
